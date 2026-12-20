@@ -1,0 +1,78 @@
+:root{--bg:#f7f4ee;--ink:#1d1b18;--mute:#7a746a;--line:#ddd6c9;--pop:#b4532a;--on-pop:#f7f4ee;--card:#fcfaf6}
+@media(prefers-color-scheme:dark){:root{--bg:#161512;--ink:#f1ece2;--mute:#a39c8e;--line:#35322b;--pop:#e39368;--on-pop:#161512;--card:#1d1b17;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 "Hanken Grotesk",system-ui,sans-serif;min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;max-width:1100px;margin:0 auto;padding:26px 24px 0}
+.logo{font:400 1.35rem "Fraunces",Georgia,serif;letter-spacing:.01em}
+nav{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.tab{border:0;border-bottom:1px solid transparent;border-radius:0;padding:4px 0;min-height:0;color:var(--mute);background:none}
+.tab:hover{color:var(--ink)}
+.tab.on{color:var(--ink);border-bottom-color:var(--pop)}
+main{max-width:1100px;margin:0 auto;padding:40px 24px 72px;display:grid;gap:44px;grid-template-columns:1fr;align-items:start}
+@media(min-width:860px){main{grid-template-columns:minmax(300px,410px) 1fr;gap:80px;padding-top:56px}}
+h1{font:300 clamp(2.5rem,6.5vw,4.1rem)/1.05 "Fraunces",Georgia,serif;letter-spacing:-.02em;margin:0}
+h2{font:400 1.8rem/1.15 "Fraunces",Georgia,serif;margin:0 0 6px}
+h2.gap{margin-top:40px}
+p{margin:0;color:var(--mute);max-width:44ch}
+.chips{display:none}
+.clock{font:300 clamp(1.8rem,4.5vw,2.4rem) "Fraunces",Georgia,serif;font-variant-numeric:tabular-nums;color:var(--pop);margin-top:14px;letter-spacing:.02em}
+.lens{position:relative;width:100%;aspect-ratio:1;max-width:340px;margin-top:30px;border-radius:50%;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:0 0 0 10px var(--bg),0 0 0 11px var(--line);transition:box-shadow .5s,border-color .5s}
+.lens.seen{border-color:var(--pop);box-shadow:0 0 0 10px var(--bg),0 0 0 11px var(--pop)}
+.lens.live:not(.seen)::after{content:"";position:absolute;left:12%;right:12%;height:1px;background:var(--pop);opacity:.8;animation:scan 2.6s ease-in-out infinite alternate}
+@keyframes scan{from{top:12%}to{top:88%}}
+video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:none}
+.lens.live video{display:block}
+.idle{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font:italic 300 1.1rem "Fraunces",Georgia,serif}
+.lens.live .idle{display:none}
+.status{margin-top:28px;color:var(--mute);font-size:.92rem;min-height:1.5em}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+button{font:500 .95rem "Hanken Grotesk",sans-serif;padding:11px 24px;border-radius:999px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;min-height:44px;transition:background .2s,color .2s}
+button:hover{background:var(--ink);color:var(--bg)}
+button.primary{background:var(--ink);color:var(--bg)}
+button.primary:hover{background:var(--pop);border-color:var(--pop);color:var(--on-pop)}
+.tab:hover{background:none;color:var(--ink)}
+#kiosk{padding:7px 18px;min-height:0;border-color:var(--line);color:var(--mute);font-size:.85rem}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--pop);outline-offset:3px}
+.wait{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:44px 0;color:var(--mute)}
+.wait b{display:block;font:300 1.9rem "Fraunces",Georgia,serif;color:var(--ink);margin-bottom:8px}
+.card{margin-top:26px;padding:24px 26px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.card small{color:var(--mute);text-transform:uppercase;letter-spacing:.14em;font-size:.7rem}
+.card .what{font:400 1.5rem/1.25 "Fraunces",Georgia,serif;margin-top:4px}
+.thought{margin-top:26px;padding-left:20px;border-left:2px solid var(--pop)}
+.thought small{color:var(--mute);text-transform:uppercase;letter-spacing:.14em;font-size:.7rem}
+.thought p{font:italic 300 1.35rem/1.4 "Fraunces",Georgia,serif;color:var(--ink);margin-top:6px;max-width:36ch}
+body.kiosk .thought p{font-size:1.7rem}
+.bar{height:2px;background:var(--line);margin:18px 0 10px}
+.bar i{display:block;height:2px;background:var(--pop);transition:width 1s}
+ol{list-style:none;margin:30px 0 0;padding:0}
+li.slot{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:16px 0 16px 16px;border-top:1px solid var(--line);border-left:2px solid transparent}
+li.slot:last-child{border-bottom:1px solid var(--line)}
+li.done{opacity:.4}
+li.now{border-left-color:var(--pop)}
+li.now .t{color:var(--pop)}
+.t{font-variant-numeric:tabular-nums;color:var(--mute);font-size:.92rem;padding-top:3px}
+.what{font:400 1.2rem/1.3 "Fraunces",Georgia,serif}
+.who{color:var(--mute);font-size:.9rem}
+.tag{font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:1px 9px;margin-left:8px;vertical-align:middle;font-family:"Hanken Grotesk",sans-serif}
+.in{animation:in .7s ease both}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0;padding:22px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.form label{display:grid;gap:6px;font-size:.85rem;color:var(--mute)}
+.wide{grid-column:1/-1}
+input,select{font:inherit;color:var(--ink);padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);min-height:44px;width:100%}
+input[type=color]{padding:4px}
+.err{color:#b3261e;min-height:1.3em;font-size:.9rem}
+.list{list-style:none;margin:18px 0 0;padding:0}
+.list li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.list .acts{display:flex;gap:8px;flex-wrap:wrap}
+.list button{padding:6px 16px;min-height:36px;font-size:.85rem}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:10px;vertical-align:middle}
+.mode{margin-top:16px;font-size:.85rem}
+[hidden]{display:none!important}
+body.kiosk header,body.kiosk .ctl{display:none}
+body.kiosk main{padding-top:48px;max-width:1400px}
+body.kiosk .what{font-size:1.6rem}
+body.kiosk li.slot{font-size:1.1rem}
+body.kiosk .status{opacity:.6}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:480px){li.slot{grid-template-columns:1fr;gap:0}}
