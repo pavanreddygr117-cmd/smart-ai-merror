@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Halden Studio – Today</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Hanken+Grotesk:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top">
+  <strong class="logo">Halden Studio</strong>
+  <nav>
+    <button class="tab on" data-view="mirror">Mirror</button>
+    <button class="tab" data-view="manage">Manage</button>
+    <button id="kiosk">Kiosk mode</button>
+  </nav>
+</header>
+
+<main id="mirror" class="view">
+  <section>
+    <h1 id="hello">Look up.<br>See your day.</h1>
+    <div class="clock" id="clock" aria-label="Current time"></div>
+    <div class="lens" id="lens">
+      <video id="vid" playsinline muted></video>
+      <div class="idle" id="idle">Camera is off.</div>
+    </div>
+    <div class="status" id="status" aria-live="polite">Waiting to start.</div>
+    <div class="row ctl">
+      <button class="primary" id="start">Turn on camera</button>
+      <button id="stop" hidden>Turn off camera</button>
+      <button id="demo">Preview schedule</button>
+    </div>
+  </section>
+  <section class="panel" id="panel" aria-live="polite"></section>
+</main>
+
+<main id="manage" class="view" hidden>
+  <section>
+    <h2>People</h2>
+    <p>Add a person, then enrol their face so the mirror can greet them by name and show their own schedule.</p>
+    <ul class="list" id="people"></ul>
+    <form id="pform" class="form">
+      <label class="wide">Name <input id="pn" required maxlength="30" placeholder="Priya"></label>
+      <label>Colour <input type="color" id="pc" value="#3d2bff"></label>
+      <div class="row"><button class="primary" type="submit">Add person</button></div>
+    </form>
+    <h2 class="gap">Data</h2>
+    <div class="row">
+      <button id="export">Export backup</button>
+      <button id="importBtn">Import backup</button>
+      <button id="reset">Reset to sample</button>
+      <input type="file" id="importFile" accept="application/json" hidden>
+    </div>
+    <p class="mode" id="mode"></p>
+  </section>
+  <section class="panel">
+    <h2>Schedule for</h2>
+    <select id="who" aria-label="Choose whose schedule to edit"></select>
+    <form id="form" class="form">
+      <label>Start <input type="time" id="fs" required value="09:00"></label>
+      <label>End <input type="time" id="fe" required value="10:00"></label>
+      <label class="wide">Task <input id="ft" required maxlength="60" placeholder="Client call: Northgate"></label>
+      <label class="wide">Where or with whom <input id="fn" maxlength="60" placeholder="Room 2"></label>
+      <div class="row wide"><button class="primary" type="submit">Add block</button></div>
+      <p class="err" id="err" role="alert"></p>
+    </form>
+    <ul class="list" id="list"></ul>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.12/dist/face-api.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
